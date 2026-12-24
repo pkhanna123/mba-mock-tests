@@ -127,6 +127,7 @@
 
   // ---------- result ----------
   function txt(q, v) { if (v === undefined || v === null || v === "") return ""; return q.type === "num" ? String(v) : "ABCD"[v] + ". " + strip(q.o[v]); }
+  function cut(s) { return s.length > 86 ? s.slice(0, s.lastIndexOf(" ", 84)) + "…" : s; }
   function mark(q, v) { if (v === undefined || v === null || v === "") return "S"; return (q.type === "num" ? Number(v) === Number(q.a) : v === q.a) ? "C" : "W"; }
   function finish(end) {
     clearInterval(timer); timer = null;
@@ -134,7 +135,7 @@
     var rows = flat.map(function (q, i) {
       var r = mark(q, st.ans[i]), S = secs[q.si], t = Math.round((st.time[i] || 0) / 1000);
       S.t += t; S[r.toLowerCase()]++; if (r === "C") S.m += E.right; if (r === "W" && q.type !== "num") S.m += E.wrong;
-      return [i + 1, q.t, r, txt(q, st.ans[i]).slice(0, 88), txt(q, q.type === "num" ? q.a : q.a).slice(0, 88), t];
+      return [i + 1, q.t, r, cut(txt(q, st.ans[i])), cut(txt(q, q.a)), t];
     });
     function sum(k) { return secs.reduce(function (a, s) { return a + s[k]; }, 0); }
     var c = sum("c"), w = sum("w");
